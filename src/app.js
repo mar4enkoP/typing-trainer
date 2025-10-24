@@ -1,7 +1,7 @@
 let textInput = document.getElementById('text-input');
 let textDisplay = document.getElementById('text-display');
 
-let textValue = "JavaScript is a programming language and core technology of the web platform, alongside HTML and CSS. Ninety-nine percent of websites on the World Wide Web use JavaScript on the client side for webpage behavior.";
+let textValue = "JavaScript is a programming language and core technology of the Web, alongside HTML and CSS. It was created by Brendan Eich in 1995. Ninety-nine percent of websites use JavaScript on the client side for webpage behavior. Web browsers have a dedicated JavaScript engine that executes the client code. These engines are also utilized in some servers and a variety of apps. The most popular runtime system for non-browser usage is Node.";
 
 const char = Array.from(textValue);
 char.forEach((ch) => {
@@ -40,7 +40,7 @@ function isModifierKey(event) {
     ];
 
     if(nonPrintable.includes(event.key)) return true;
-    if (event.key.startsWith('F') && event.key.length <= 3 && !isNaN(event.key.slice(1)))
+    if (event.key.startsWith('F') && event.key.length <= 3 && !isNaN(eveОnt.key.slice(1)))
         return true;
     return false;
 }
