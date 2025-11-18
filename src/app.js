@@ -1,33 +1,77 @@
+import {renderVariant} from "./view.js";
+
 let textInput = document.getElementById('text-input');
 let textDisplay = document.getElementById('text-display');
+const bottomMenu = document.getElementById('bottom-menu');
+let buttonsVariant;
 
-let textValue = "JavaScript is a programming language and core technology of the Web, alongside HTML and CSS. It was created by Brendan Eich in 1995. Ninety-nine percent of websites use JavaScript on the client side for webpage behavior. Web browsers have a dedicated JavaScript engine that executes the client code. These engines are also utilized in some servers and a variety of apps. The most popular runtime system for non-browser usage is Node.";
+let textValue = "Typing consistently every single day helps develop automatic muscle memory, allowing smooth and accurate writing even during long sessions.";
+let textValue2 = "Привет, как дела сегодня? Я пытаюсь печатать быстрее и аккуратнее, чтобы выводить длинные фразы на автопилоте без ошибок и остановок.";
+let textValue3 = "Heute übe ich schnelles und präzises Tippen, damit ich komplexe Texte flüssig schreiben kann, ohne ständig nach den richtigen Tasten zu suchen.";
+let textValue4 = "function sumArray(arr){ return arr.reduce((total,n)=>total+n,0);}console.log(\"Result:\",sumArray([3,7,12,4,9]));\n";
 
-const char = Array.from(textValue);
-char.forEach((ch) => {
-    const span = document.createElement('span');
-    span.textContent = ch;
-    textDisplay.appendChild(span);
-})
+let variants = [];
+variants.unshift(textValue);
+variants.unshift(textValue2);
+variants.unshift(textValue3);
+variants.unshift(textValue4);
 
-const spans = textDisplay.querySelectorAll('span');
+// current text as array
+let char = [];
 let currentIndex = 0;
 
-textInput.focus();
-textInput.addEventListener('click', (event) => {textInput.focus()});
+
+function renderAll() {
+    variants.forEach((variant, i) => {
+        const button = renderVariant(variant, i);
+        bottomMenu.appendChild(button);
+        button.addEventListener('click', (event) => {
+            textDisplay.innerHTML = '';
+            textValue = event.target.title;
+            char = Array.from(textValue);
+            currentIndex = 0;
+            char.forEach((ch) => {
+                const span = document.createElement('span');
+                span.textContent = ch;
+                textDisplay.appendChild(span);
+            })
+            // after switching text
+            textInput && textInput.focus();
+        })
+    })
+    textInput.focus();
+    char = Array.from(textValue);
+    currentIndex = 0;
+    char.forEach((ch) => {
+        const span = document.createElement('span');
+        span.textContent = ch;
+        textDisplay.appendChild(span);
+    })
+
+}
+
+textInput.addEventListener('click', (event) => {
+    textInput.focus()
+});
 
 window.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) {
-        return;}
-    if(isModifierKey(event)) return;
+        return;
+    }
+    if (isModifierKey(event)) return;
+    const isInInput = document.activeElement === textInput || event.target === textInput;
     let key = event.key;
-    if (key === 'Enter') key='\n';
-    event.preventDefault();
+    if (key === 'Enter') key = '\n';
+    // prevent default only when not typing
+    if (!isInInput) event.preventDefault();
+
+    const spans = textDisplay.querySelectorAll('span');
+    if (!char || !char.length || currentIndex >= char.length || !spans.length) return;
     const expected = char[currentIndex];
     if (key === expected) {
         spans[currentIndex].style.color = '#49eda0';
         currentIndex++;
-    }else{
+    } else {
         spans[currentIndex].style.color = '#e83f3f';
     }
 })
@@ -39,8 +83,23 @@ function isModifierKey(event) {
         'Home', 'End', 'PageUp', 'PageDown', 'Insert', 'Pause', 'ContextMenu'
     ];
 
-    if(nonPrintable.includes(event.key)) return true;
-    if (event.key.startsWith('F') && event.key.length <= 3 && !isNaN(eveОnt.key.slice(1)))
+    if (nonPrintable.includes(event.key)) return true;
+    if (event.key.startsWith('F') && event.key.length <= 3 && !isNaN(event.key.slice(1)))
         return true;
     return false;
+}
+
+document.addEventListener('DOMContentLoaded', renderAll);
+
+// extra safety: re-focus on full load
+window.addEventListener('load', () => {
+    textInput && textInput.focus({preventScroll: true});
+});
+
+// when the intro animation finishes, ensure the input has focus
+const menuContainer = document.querySelector('.menu-container');
+if (menuContainer) {
+    menuContainer.addEventListener('animationend', () => {
+        textInput && textInput.focus({preventScroll: true});
+    });
 }
