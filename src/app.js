@@ -1,21 +1,8 @@
 import {renderAll, state} from "./view.js";
+import {variants} from "./storage.js";
 
 let textInput = document.getElementById('text-input');
 let textDisplay = document.getElementById('text-display');
-
-let textValue = "Typing consistently every single day helps develop automatic muscle memory, allowing smooth and accurate writing even during long sessions.";
-let textValue2 = "Привет, как дела сегодня? Я пытаюсь печатать быстрее и аккуратнее, чтобы выводить длинные фразы на автопилоте без ошибок и остановок.";
-let textValue3 = "Heute übe ich schnelles und präzises Tippen, damit ich komplexe Texte flüssig schreiben kann, ohne ständig nach den richtigen Tasten zu suchen.";
-let textValue4 = "function sumArray(arr){ return arr.reduce((total,n)=>total+n,0);}console.log(\"Result:\",sumArray([3,7,12,4,9]));\n";
-
-let variants = [];
-variants.unshift(textValue);
-variants.unshift(textValue2);
-variants.unshift(textValue3);
-variants.unshift(textValue4);
-
-
-
 
 textInput.addEventListener('click', (event) => {
     textInput.focus()
@@ -56,7 +43,7 @@ function isModifierKey(event) {
     return false;
 }
 
-document.addEventListener('DOMContentLoaded', () => renderAll(textValue, variants));
+document.addEventListener('DOMContentLoaded', () => renderAll(variants[0], variants));
 
 // extra safety: re-focus on full load
 window.addEventListener('load', () => {
