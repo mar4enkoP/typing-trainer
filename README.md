@@ -7,7 +7,7 @@ No frameworks. No build tools. Just clean architecture and solid engineering.
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Visit%20App-4ade80?style=for-the-badge&logoColor=white)](https://your-username.github.io/typing-trainer)
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Visit%20App-4ade80?style=for-the-badge&logoColor=white)](https://mar4enkop.github.io/typing-trainer/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Architecture](https://img.shields.io/badge/Architecture-MVP%20%2B%20Layered-a78bfa?style=for-the-badge)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter)
 [![License](https://img.shields.io/badge/License-MIT-60a5fa?style=for-the-badge)](LICENSE)
