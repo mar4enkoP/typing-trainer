@@ -106,6 +106,14 @@ button{
     height: 16vw;
     margin: 30px;
    // background: linear-gradient(120deg, #ff8064, #725bdc);
+    transform: translateY(-45vh);
+    transition: transform 0.5s ease-in-out;
+    pointer-events: auto;
+}
+
+.control-panel.visible{
+    transform: translateY(0);
+
 }
 
 .control-panel:before{
@@ -154,9 +162,9 @@ button{
 .button-container{
     padding-top: 15px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(1, 1fr);
     grid-gap: 10px;
-    padding-bottom: 0;
+    padding-bottom: 15px;
     // border: 1px solid #d3d3d3;
     border-radius: 20px;
     z-index: 1000;
@@ -201,4 +209,8 @@ button{
     z-index: 1000;
     top: 10px;
 
+}
+
+.fa-rotate-right{
+    z-index: 1999;
 }
