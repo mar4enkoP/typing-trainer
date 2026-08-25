@@ -6,3 +6,9 @@ const TEXT_VALUE_4 = "function sumArray(arr){ return arr.reduce((total,n)=>total
 export const DEFAULT_TEXT_VALUES = Object.freeze([TEXT_VALUE_1, TEXT_VALUE_2, TEXT_VALUE_3, TEXT_VALUE_4]);
 
 export const STORAGE_KEY_VARIANTS = "variants";
+
+/**
+ * WPM (Words Per Minute)
+ * @type {number}
+ */
+export const CHARS_PER_WORD = 5;

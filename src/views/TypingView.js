@@ -42,8 +42,6 @@ export class TypingView extends ITypingView{
 
         this._resetButton.addEventListener('click', () => {
             this._resetHandler?.();
-            console.log('reset clicked');      // ← сработал ли клик?
-            console.log(this._resetHandler);
         })
     }
 
@@ -61,12 +59,17 @@ export class TypingView extends ITypingView{
         this._controlPanel.classList.remove('visible');
         this._textDisplay.innerHTML = '';
         this._spanElements = [];
+
+        const fragment = document.createDocumentFragment();
+
         Array.from(text).forEach((ch) => {
             const span = document.createElement('span');
             span.textContent = ch;
-            this._textDisplay.appendChild(span);
+            fragment.appendChild(span);
             this._spanElements.push(span);
         });
+
+        this._textDisplay.appendChild(fragment)
         this._textInput.focus();
     }
 

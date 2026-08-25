@@ -1,0 +1,30 @@
+{
+  "name": "typing-trainer",
+  "version": "1.0.0",
+  "description": "<div align=\"center\">",
+  "main": ".eslintrc.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint src/**/*.js",
+    "lint:fix": "eslint src/**/*.js --fix"
+  },
+
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mar4enkoP/typing-trainer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mar4enkoP/typing-trainer/issues"
+  },
+  "homepage": "https://github.com/mar4enkoP/typing-trainer#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.8.1",
+    "globals": "^17.11.0"
+  }
+}
+

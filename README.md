@@ -144,9 +144,6 @@ typing-trainer/
 │   ├── controllers/
 │   │   └── TypingPresenter.js     # Orchestrates all use cases
 │   │
-│   ├── shared/
-│   │   └── EventBus.js            # Pub/Sub event bus (Observer pattern)
-│   │
 │   ├── views/
 │   │   └── TypingView.js          # DOM implementation of ITypingView
 │   │

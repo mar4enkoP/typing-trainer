@@ -1,4 +1,7 @@
+import {CHARS_PER_WORD} from "../config/defaults.js";
+
 export class TypingPresenter {
+
 
     constructor(engine, variantRepository, view) {
         this._engine = engine;
@@ -19,7 +22,7 @@ export class TypingPresenter {
             this._view.renderResult(result);
             if (result.finished) {
                 this._view.renderStats({
-                    wpm: Math.round((this._engine.getCurrentIndex() / 5) / (Date.now() - this._startTime) * 60 * 1000),
+                    wpm: Math.round((this._engine.getCurrentIndex() / CHARS_PER_WORD) / (Date.now() - this._startTime) * 60 * 1000),
                     errors: this._engine.getErrors()
                 });
                 this._view.renderFinish();
@@ -39,6 +42,10 @@ export class TypingPresenter {
     _loadVariant(index) {
         this._currentVariantIndex = index;
         const text = this._variantRepository.getByIndex(this._currentVariantIndex);
+        if (!text || text.trim().length === 0) {
+            console.error("Empty variant");
+            return;
+        }
         this._view.renderText(text);
         this._engine.reset(text);
         this._startTime = null;

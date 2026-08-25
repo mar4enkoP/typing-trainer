@@ -4,22 +4,22 @@ export class TypingEngine {
     }
 
     reset(text) {
-        this.text = text ?? "";
-        this.chars = Array.from(this.text)
-        this.currentIndex = 0;
-        this.errors = 0;
+        this._text = text ?? "";
+        this._chars = Array.from(this._text)
+        this._currentIndex = 0;
+        this._errors = 0;
     }
 
     getCurrentIndex() {
-        return this.currentIndex;
+        return this._currentIndex;
     }
 
     isFinished() {
-        return this.currentIndex >= this.chars.length;
+        return this._currentIndex >= this._chars.length;
     }
 
     getErrors() {
-        return this.errors;
+        return this._errors;
     }
 
     processChar(char) {
@@ -28,21 +28,21 @@ export class TypingEngine {
                 ok: false,
                 expected: "",
                 actual: char,
-                index: this.currentIndex,
+                index: this._currentIndex,
                 finished: true
             }
         }
 
-        const index = this.currentIndex;
-        const expected = this.chars[index];
+        const index = this._currentIndex;
+        const expected = this._chars[index];
         const actual = char;
         const ok = actual === expected;
 
 
         if (ok) {
-            this.currentIndex++;
+            this._currentIndex++;
         } else {
-            this.errors++;
+            this._errors++;
         }
         return {
             ok,
